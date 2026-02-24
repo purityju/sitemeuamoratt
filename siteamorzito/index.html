@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<title>Para o meu amor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #3b0066 0%, #1a0026 40%, #000000 100%);
+    color: white;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    text-align: center;
+}
+
+/* NEBULOSA */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(174, 26, 228, 0.2), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(20, 7, 24, 0.15), transparent 60%);
+    animation: moverNebulosa 30s linear infinite;
+    z-index: 0;
+}
+
+@keyframes moverNebulosa {
+    from { transform: translate(0,0); }
+    to { transform: translate(-200px,-200px); }
+}
+
+/* BOAS VINDAS */
+.boas-vindas {
+    height: 100vh;
+    width: 100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:10;
+}
+
+.btn-entrar {
+    margin-top:30px;
+    padding:15px 40px;
+    background:white;
+    color:#2a003f;
+    border:none;
+    border-radius:50px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 5px 25px rgba(255,255,255,0.3);
+    text-decoration:none;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ESTRELAS */
+.star {
+    position: fixed;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite ease-in-out;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity:0.3; transform:scale(1); }
+    50% { opacity:1; transform:scale(1.5); }
+}
+
+/* GALERIA */
+.galeria {
+    padding:40px 10px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    max-width:1000px;
+    z-index:2;
+}
+
+.polaroid {
+    position:relative;
+    background:rgb(250,228,228);
+    padding:10px 10px 25px 10px;
+    border-radius:3px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.6);
+    width:140px;
+    opacity:0;
+    transform:translateY(20px);
+    transition:all 0.8s ease-out;
+}
+
+.polaroid.aparecer {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.polaroid:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+}
+
+.polaroid img {
+    width:100%;
+    height:140px;
+    object-fit:cover;
+}
+
+.polaroid p {
+    color:#333;
+    font-size:11px;
+    margin-top:10px;
+}
+
+/* TEXTOS */
+.container-texto {
+    width:90%;
+    max-width:600px;
+    padding:60px 20px;
+    z-index:2;
+}
+
+.container-texto p {
+    font-size:1.1rem;
+    line-height:1.7;
+    margin-bottom:25px;
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s ease;
+}
+
+.container-texto p.aparecer {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* TELA FINAL */
+.final-surpresa {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    transition:2s;
+}
+
+.final-surpresa.mostrar {
+    opacity:1;
+}
+
+.typewriter {
+    font-size:1.5rem;
+    max-width:600px;
+}
+.carrossel {
+    position: relative;
+    width: 500px;
+    margin: 50px auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.slides {
+    display: flex;
+}
+
+.slide {
+    width: 100%;
+    display: none;
+    border-radius: 15px;
+}
+
+.slide.ativa {
+    display: block;
+}
+
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 50%;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="https://www.dropbox.com/scl/fi/m0c67uj4v4p7ibyicyude/Alian-a-Tribalistas-lyrics_-letra-eodudzinska-Dudzinska-youtube.mp3?rlkey=jzg8aa5rbuiliqyfqo5p3enlr&st=243bh82i&raw=1" type="audio/mpeg">
+</audio>
+
+<section class="boas-vindas">
+<h1>para você, meu amor</h1>
+<p>criei este site para te mandar no momento em que eu estivesse preparada para dizer que estou pronta e disposta.</p>
+<a href="#memorias" class="btn-entrar" onclick="tocarMusica()">✭ clica para ouvir ✭</a>
+</section>
+
+<div id="memorias"></div>
+    <div class="galeria">
+        <div class="polaroid"><img src="https://i.pinimg.com/736x/a2/10/d1/a210d1538fb0b6dfc6d6fb7b97339c4d.jpg"><p>em todos meus sonhos encontro voce </p></div>
+        <div class="polaroid"><img src="https://i.pinimg.com/736x/e6/78/c8/e678c8158a64cf61e9cca3b7dcbffbf7.jpg"><p>que risinho mais fofo ao me olhar</p></div>
+        <div class="polaroid"><img src="https://i.pinimg.com/736x/e9/7c/f9/e97cf9f83734a3bae79f3cc45ebc961b.jpg"><p>meu lugar favorito é rir com voce</p></div>
+        <div class="polaroid"><img src="https://i.pinimg.com/736x/6f/d3/2c/6fd32ce76d80dd19ba6f3232877ec411.jpg"><p>estar em teu ombro me faz tao bem</p></div>
+        <div class="polaroid"><img src="https://i.pinimg.com/736x/77/f2/45/77f2450f4d76b11dba1bcc5ae9996636.jpg"><p>fotinha linda combinandinho corset</p></div>
+        <div class="polaroid"><img src="https://i.pinimg.com/736x/9b/8a/9f/9b8a9f52ec45243be1ef605a28519511.jpg"><p>seu sorriso doce me encanta</p></div>
+        <div class="polaroid"><img src="https://i.pinimg.com/736x/8d/22/be/8d22be5d2c819ef1c5ae7baf03f28395.jpg"><p>meu amor</p></div>
+    </div>
+
+    <div class="container-texto">
+        <h1>★</h1>
+        <h2>sobre o que eu tenho a dizer para voce, minha paixão.</h2>
+        
+        <p>
+            você me disse para lhe mandar mensagem no momento em que eu estivesse disposta e 
+            que entendesse que não é sua obrigação me fazer feliz ou de certa forma eu colocar
+            toda a minha expectativa de que é você que deve me fazer feliz, pois isso deve vir
+            de mim também. Compreendo os erros que cometi com você de todo meu coração eu compreendo.
+        </p>
+
+        <p>
+            me desculpa por colocar este peso em você, ter deixado meus medos tomarem conta no nosso amor
+            e de você principalmente. sei que também me ama de todo o seu coração pois me deixa claro
+            isso mesmo nós duas não estando mais juntas.
+        </p>
+
+        <p>
+            meu amor, venho aqui te falar de forma clara que eu realmente estou disposta a te ouvir e entender 
+            todos os seus limites pro nosso amor ser algo harmonioso e que te traga total paz em seu coração, 
+            que não te traga ansiedade e nem que te prenda em qualquer sentido. 
+        </p>
+            <h1>★</h1>
+        <p>
+            eu quero voltar a ser seu lar e sua paixão e poder cuidar de você com todo meu afago igual eu sempre 
+            fiz e continuarei fazendo. depois de ler tudo o que esta lendo aqui espero que pense com seu coração e 
+            depois de algum tempo pensando me dê uma resposta se podemos tentar novamente.
+        </p>
+
+        <div class="divisor"></div>
+
+        <p>
+            toda vez que eu te olho, toda vez que eu penso em você sinto que meu coração vai
+            explodir de tanto amor que sinto por você. me disseram que esse amor absurdo iria 
+            passar, mas algo que é atemporal nunca passa. e nunca vai passar.
+        </p>
+
+        <p>
+            continuo todos os dias olhando nossas fotos e vídeos que tem em todas as minhas galerias do seu sorriso,
+            do seu carinho, do seu amor. amava tirar fotos de você e poder admirar tudo em que eu
+            amava em você, todos os seus pequenos detalhes, que mesmo sendo pequenos eram surreais.
+        </p>
+         <h1>★</h1>
+         <p>
+            eu aprendi que amar é ouvir e eu amo te ouvir. mas me desculpa se pareceu que eu nao te ouvia
+            quero continuar te ouvindo porem da forma certa meu bem, da forma que nao pese pra voce tudo 
+            o que voce tem a dizer.
+         </p>
+         <p>
+            me desculpa de todo meu coraçao ter errado com voce tantas vezes, estou disposta a ser sua paz e 
+            nao um lugar repleto de ansiedade ou que te faça ficar mal.
+         </p>
+         <p>
+            minhas cobranças em voce nao erram certas o medo que eu tinha fazia parecer com que eu poderia
+            despedaçar a qualquer minuto e segundo, mas isso nao era culpa sua e nunca foi mas infelizmente
+            deixei ele espelhar em nossa relaçao, algo que voce nao merecia. quero te merecer do fundo do meu 
+            coraçao. vou esperar sua resposta mesmo que voce queira pensar por um tempo, mas te juro que 
+            só quero sere alguem melhor para voce e para nossa filha.
+         </p>
+    </div>
+
+        <div class="carrossel">
+    <button class="btn prev" onclick="mudarSlide(-1)">❮</button>
+
+    <div class="slides">
+        <img src="https://i.pinimg.com/736x/0f/a0/6b/0fa06bfd514c00c964c53c1e78af3b44.jpg" class="slide ativa">
+        <img src="https://i.pinimg.com/736x/ea/2b/1c/ea2b1cd0fd691f21c79844dce3bfd457.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/51/4d/41/514d41d1003955dfb2bc9210499cd402.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/04/a5/23/04a523c4546391dda0e11112e3d66852.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/3e/6d/e6/3e6de6b461b77010fe76d47c3cfec45b.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/36/34/ca/3634ca0c0dc0a9507a4d29195c1b5a7e.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/70/28/84/7028845886889440b9f8f306138737ab.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/15/d3/a3/15d3a3d0e6e187e32d1ba0a8597b25a1.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/3a/9a/8e/3a9a8e69a4f776ec4ea95dcf3da24c05.jpg" class="slide">
+        <img src="https://i.pinimg.com/736x/78/69/25/786925a5c624e066034f796e85c2b07c.jpg" class="slide">
+    </div>
+        <p>
+            um pouquinho de nós, sinto falta da nossa familia mais bonita desse mundo meu amor. arrasta até o final do site.
+        </p>
+
+    <button class="btn next" onclick="mudarSlide(1)">❯</button>
+</div>
+
+<section class="final-surpresa" id="final">
+<h1>★</h1>
+<div class="typewriter" id="mensagemFinal"></div>
+</section>
+
+<script>
+
+function tocarMusica(){
+    var audio = document.getElementById("musica");
+    audio.volume = 0.7;
+    audio.play().catch(error => {
+        console.log("Erro ao tocar:", error);
+    });
+}
+
+function criarEstrelas(){
+for(let i=0;i<150;i++){
+const star=document.createElement("div");
+star.className="star";
+const size=Math.random()*3+1;
+star.style.width=size+"px";
+star.style.height=size+"px";
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+document.body.appendChild(star);
+}
+}
+criarEstrelas();
+
+function revelar(){
+document.querySelectorAll('.polaroid, .container-texto p')
+.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight*0.9){
+el.classList.add('aparecer');
+}
+});
+}
+window.addEventListener('scroll', revelar);
+window.addEventListener('load', revelar);
+
+
+window.addEventListener('scroll', ()=>{
+if(window.innerHeight+window.scrollY>=document.body.offsetHeight-50){
+document.getElementById("final").classList.add("mostrar");
+escreverTexto();
+}
+});
+
+let escrito=false;
+function escreverTexto(){
+if(escrito) return;
+escrito=true;
+const texto="eu te amo. e se ainda houver uma chance, eu escolho você. hoje. amanhã. e sempre. de todo o meu coraçao eu nao sei o que voce pensa sobre tudo e por isso fiz este site, para obter a sua resposta e lhe mostrar que passei dias e dias o dia inteiro fazendo algo pensado exclusivamente em ti.";
+let i=0;
+const speed=60;
+function type(){
+if(i<texto.length){
+document.getElementById("mensagemFinal").innerHTML+=texto.charAt(i);
+i++;
+setTimeout(type,speed);
+}
+}
+type();
+}
+let slideAtual = 0;
+const slides = document.querySelectorAll(".slide");
+
+function mostrarSlide(index) {
+    slides.forEach(slide => slide.classList.remove("ativa"));
+    slides[index].classList.add("ativa");
+}
+
+function mudarSlide(direcao) {
+    slideAtual += direcao;
+
+    if (slideAtual >= slides.length) {
+        slideAtual = 0;
+    }
+
+    if (slideAtual < 0) {
+        slideAtual = slides.length - 1;
+    }
+
+    mostrarSlide(slideAtual);
+}
+
+setInterval(() => {
+    mudarSlide(1);
+}, 3000);
+</script>
+
+</body>
+</html>
